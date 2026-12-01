@@ -1,0 +1,146 @@
+/*
+ * handheld-buttons-overlay.dts
+ *
+ * All 12 handheld buttons as ONE gpio-keys input device ("Handheld Buttons").
+ * Buttons are wired GPIO -> GND (active low, internal pull-up), same as the
+ * defaults of the stock gpio-key overlay you were using.
+ *
+ * Codes are BTN_* (gamepad) rather than KEY_* so that raylib's DRM backend
+ * classifies the device as a gamepad. Its keyboard test requires a device to
+ * advertise every key code from 1 to 31, which a 12-button device cannot do;
+ * its gamepad test only needs one button in the BTN_JOYSTICK..BTN_DIGI range
+ * (0x120..0x140), which the face/start/select buttons below satisfy.
+ * As a side effect the console keymap ignores these codes, so button presses
+ * no longer leak into a login shell on the VT.
+ *
+ * Build:   dtc -@ -I dts -O dtb -o handheld-buttons.dtbo handheld-buttons-overlay.dts
+ * Install: sudo cp handheld-buttons.dtbo /boot/firmware/overlays/
+ * Enable:  dtoverlay=handheld-buttons   (in /boot/firmware/config.txt)
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2835";
+
+	/* Pin setup: all button pins as inputs with pull-up */
+	fragment@0 {
+		target = <&gpio>;
+		__overlay__ {
+			handheld_button_pins: handheld_button_pins {
+				/*        A  B  X  Y  UP DN LT RT MENU SEL VU VD */
+				brcm,pins = <26 13 16 7 15 12 14 23 8 24 5 6>;
+				brcm,function = <0>;	/* input */
+				brcm,pull = <2>;	/* pull-up */
+			};
+		};
+	};
+
+	/* The single input device with all buttons */
+	fragment@1 {
+		target-path = "/";
+		__overlay__ {
+			handheld_buttons: handheld_buttons {
+				compatible = "gpio-keys";
+				label = "Handheld Buttons";
+				pinctrl-names = "default";
+				pinctrl-0 = <&handheld_button_pins>;
+				status = "okay";
+				/* autorepeat deliberately left off: raylib reads these as
+				 * gamepad buttons, where repeat events are not wanted. */
+
+				/* gpios = <&gpio PIN 1>  -> 1 = active low */
+
+				/* Face buttons.
+				 * Note the Linux naming quirk: BTN_X (0x133) is the NORTH/top
+				 * position and BTN_Y (0x134) is the WEST/left one, which is the
+				 * opposite of the Nintendo layout. If the in-game mapping comes
+				 * out rotated versus your silkscreen, swap these two codes. */
+				button-a {
+					label = "A";
+					linux,code = <0x130>;	/* BTN_A / BTN_SOUTH  -> RIGHT_FACE_DOWN */
+					gpios = <&gpio 26 1>;
+					debounce-interval = <10>;
+				};
+				button-b {
+					label = "B";
+					linux,code = <0x131>;	/* BTN_B / BTN_EAST   -> RIGHT_FACE_RIGHT */
+					gpios = <&gpio 13 1>;
+					debounce-interval = <10>;
+				};
+				button-x {
+					label = "X";
+					linux,code = <0x133>;	/* BTN_X / BTN_NORTH  -> RIGHT_FACE_UP */
+					gpios = <&gpio 16 1>;
+					debounce-interval = <10>;
+				};
+				button-y {
+					label = "Y";
+					linux,code = <0x134>;	/* BTN_Y / BTN_WEST   -> RIGHT_FACE_LEFT */
+					gpios = <&gpio 7 1>;
+					debounce-interval = <10>;
+				};
+
+				/* D-pad -> gamepad D-pad buttons (not hat axes: raylib's DRM
+				 * EV_ABS handling indexes its range table inconsistently, so
+				 * digital buttons are the reliable path). */
+				button-up {
+					label = "UP";
+					linux,code = <0x220>;	/* BTN_DPAD_UP    -> LEFT_FACE_UP */
+					gpios = <&gpio 15 1>;
+					debounce-interval = <10>;
+				};
+				button-down {
+					label = "DOWN";
+					linux,code = <0x221>;	/* BTN_DPAD_DOWN  -> LEFT_FACE_DOWN */
+					gpios = <&gpio 12 1>;
+					debounce-interval = <10>;
+				};
+				button-left {
+					label = "LEFT";
+					linux,code = <0x222>;	/* BTN_DPAD_LEFT  -> LEFT_FACE_LEFT */
+					gpios = <&gpio 14 1>;
+					debounce-interval = <10>;
+				};
+				button-right {
+					label = "RIGHT";
+					linux,code = <0x223>;	/* BTN_DPAD_RIGHT -> LEFT_FACE_RIGHT */
+					gpios = <&gpio 23 1>;
+					debounce-interval = <10>;
+				};
+
+				/* MENU = START (pause), SELECT = SELECT (menu confirm) */
+				button-menu {
+					label = "MENU";
+					linux,code = <0x13B>;	/* BTN_START  -> MIDDLE_RIGHT */
+					gpios = <&gpio 8 1>;
+					debounce-interval = <10>;
+				};
+				button-select {
+					label = "SELECT";
+					linux,code = <0x13A>;	/* BTN_SELECT -> MIDDLE_LEFT */
+					gpios = <&gpio 24 1>;
+					debounce-interval = <10>;
+				};
+
+				/* Volume buttons as shoulder buttons, so the game can reach them.
+				 * For system volume instead use 115 (KEY_VOLUMEUP) / 114
+				 * (KEY_VOLUMEDOWN) -- but note that mixing KEY_* codes back in
+				 * does not affect gamepad detection, those two simply become
+				 * unreachable from raylib's gamepad API. */
+				button-volup {
+					label = "VOLUP";
+					linux,code = <0x136>;	/* BTN_TL -> LEFT_TRIGGER_1 */
+					gpios = <&gpio 5 1>;
+					debounce-interval = <10>;
+				};
+				button-voldown {
+					label = "VOLDOWN";
+					linux,code = <0x137>;	/* BTN_TR -> RIGHT_TRIGGER_1 */
+					gpios = <&gpio 6 1>;
+					debounce-interval = <10>;
+				};
+			};
+		};
+	};
+};

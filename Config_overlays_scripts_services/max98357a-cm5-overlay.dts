@@ -1,0 +1,78 @@
+/*
+ * max98357a-cm5-overlay.dts
+ *
+ * MAX98357A I2S amplifier on CM5 with SD_MODE on GPIO20.
+ *
+ * The stock "max98357a" overlay fails here because the CM5's I2S pin
+ * group claims GPIO18-21 (GPIO20 = I2S data IN), so GPIO20 can't also
+ * be the SD_MODE pin. This overlay gives I2S only the three pins that
+ * are actually used and leaves GPIO20 free for SD_MODE.
+ *
+ *   BCLK  -> GPIO18     LRCLK -> GPIO19
+ *   DIN   -> GPIO21     SD_MODE -> GPIO20
+ *
+ * Build:   dtc -@ -I dts -O dtb -o max98357a-cm5.dtbo max98357a-cm5-overlay.dts
+ * Install: sudo cp max98357a-cm5.dtbo /boot/firmware/overlays/
+ * Enable:  dtoverlay=max98357a-cm5   (and remove dtoverlay=max98357a...)
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	/* I2S pins: only BCLK, LRCLK and data out (not GPIO20) */
+	fragment@0 {
+		target = <&rp1_gpio>;
+		__overlay__ {
+			i2s_amp_pins: i2s_amp_pins {
+				function = "i2s0";
+				pins = "gpio18", "gpio19", "gpio21";
+				bias-disable;
+			};
+		};
+	};
+
+	/* Enable the I2S controller with the reduced pin set */
+	fragment@1 {
+		target = <&i2s_clk_producer>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&i2s_amp_pins>;
+			status = "okay";
+		};
+	};
+
+	/* The amplifier, with SD_MODE on GPIO20 (active high) */
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			max98357a_codec: max98357a {
+				compatible = "maxim,max98357a";
+				#sound-dai-cells = <0>;
+				sdmode-gpios = <&rp1_gpio 20 0>;
+				status = "okay";
+			};
+		};
+	};
+
+	/* Sound card linking I2S controller and amplifier */
+	fragment@3 {
+		target-path = "/";
+		__overlay__ {
+			max98357a_sound {
+				compatible = "simple-audio-card";
+				simple-audio-card,format = "i2s";
+				simple-audio-card,name = "MAX98357A";
+				status = "okay";
+
+				simple-audio-card,cpu {
+					sound-dai = <&i2s_clk_producer>;
+				};
+				simple-audio-card,codec {
+					sound-dai = <&max98357a_codec>;
+				};
+			};
+		};
+	};
+};

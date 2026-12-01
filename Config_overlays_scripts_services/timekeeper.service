@@ -1,0 +1,22 @@
+[Unit]
+Description=TimeKeeper's Trouble
+After=multi-user.target
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/time_keepers_trouble
+ExecStart=/home/user/time_keepers_trouble/TimeKeeper
+#StandardInput=tty
+#StandardOutput=journal
+#StandardError=journal
+
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

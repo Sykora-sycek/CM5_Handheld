@@ -1,0 +1,10 @@
+[Unit]
+Description=Configure MAX17260 fuel gauge
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/max17260_init.sh
+
+[Install]
+WantedBy=multi-user.target
