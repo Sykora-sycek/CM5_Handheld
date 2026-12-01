@@ -1,0 +1,118 @@
+(footprint "640x480"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "DISP_MNT"
+		(at -6.5 2.5 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "17c33624-4fe0-4f27-ac5e-8f4954906965")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "640x480"
+		(at -6.5 5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "2765a90b-fd8e-48d5-bb88-2f24dc2c668a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac2e978f-736c-42ce-b21b-13763e1024ac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45b7a875-93f0-4b77-8091-631e6de8e770")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start 0 0)
+		(end -77 65)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2c7e2442-6f2b-46ae-8125-43d4426e2ee4")
+	)
+	(fp_text user "DISP"
+		(at -6.5 6.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "e97fdddc-2e90-40cc-b274-550b732684a4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -73.6 12.3)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(solder_mask_margin 1.7)
+		(clearance 1.7)
+		(uuid "6ea65a35-095c-4924-84bd-9ff0fc5a5dca")
+	)
+	(pad "" np_thru_hole circle
+		(at -73.6 61.3)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(solder_mask_margin 1.7)
+		(clearance 1.7)
+		(uuid "471bfe64-a849-4c32-80db-f078779af09f")
+	)
+	(pad "" np_thru_hole circle
+		(at -15.6 12.3)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(solder_mask_margin 1.7)
+		(clearance 1.7)
+		(uuid "b8a729ce-e9de-4787-899a-2f01f55cf3bf")
+	)
+	(pad "" np_thru_hole circle
+		(at -15.6 61.3)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(solder_mask_margin 1.7)
+		(clearance 1.7)
+		(uuid "1ee1912a-a4d2-4f98-a1bc-b5c69c9372fe")
+	)
+	(embedded_fonts no)
+)

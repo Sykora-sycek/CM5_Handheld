@@ -1,0 +1,13 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "MAX17260SETD_") (type "KiCad") (uri "${KIPRJMOD}/Libraries/MAX17260SETD_/MAX17260SETD_.kicad_sym") (options "") (descr ""))
+	(lib (name "MAX8903AETI_") (type "KiCad") (uri "${KIPRJMOD}/Libraries/MAX8903AETI_/MAX8903AETI_.kicad_sym") (options "") (descr ""))
+	(lib (name "TPS610333DRLR") (type "KiCad") (uri "${KIPRJMOD}/Libraries/TPS610333DRLR/TPS610333DRLR.kicad_sym") (options "") (descr ""))
+	(lib (name "SJ1-3533NG") (type "KiCad") (uri "${KIPRJMOD}/Libraries/SJ1-3533NG/SJ1-3533NG.kicad_sym") (options "") (descr ""))
+	(lib (name "MAX98357AETE_T") (type "KiCad") (uri "${KIPRJMOD}/Libraries/MAX98357AETE_T/MAX98357AETE_T.kicad_sym") (options "") (descr ""))
+	(lib (name "OS102011MA1QN1C") (type "KiCad") (uri "${KIPRJMOD}/Libraries/OS102011MA1QN1C/OS102011MA1QN1C.kicad_sym") (options "") (descr ""))
+	(lib (name "computemodule5-cm5") (type "KiCad") (uri "${KIPRJMOD}/Libraries/CM5/computemodule5-cm5.kicad_sym") (options "") (descr ""))
+	(lib (name "1-84952-5") (type "KiCad") (uri "${KIPRJMOD}/Libraries/1-84952-5/1-84952-5.kicad_sym") (options "") (descr ""))
+	(lib (name "FSMRA4JH") (type "KiCad") (uri "${KIPRJMOD}/Libraries/FSMRA4JH/FSMRA4JH.kicad_sym") (options "") (descr ""))
+	(lib (name "FSMRA4JH04") (type "KiCad") (uri "${KIPRJMOD}/Libraries/FSMRA4JH04/FSMRA4JH04.kicad_sym") (options "") (descr ""))
+)

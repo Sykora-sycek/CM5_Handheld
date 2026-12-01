@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=TPS610333DRLR
+PartCategory=Integrated Circuit
+PackageCategory=SO Transistor Flat Lead
+PinCount=8
+Version=1.1
+Released=2023-12-18 13:05:09
+Downloaded=2026-03-01 18:17:23
+3D=Y

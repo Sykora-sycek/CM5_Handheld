@@ -1,0 +1,6 @@
+# 3D/CAD files: store as-is, no line-ending conversion or text diffs
+*.step binary
+*.STEP binary
+*.stp binary
+*.f3d binary
+*.f3z binary

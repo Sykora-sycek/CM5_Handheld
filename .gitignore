@@ -1,0 +1,19 @@
+# KiCad automatic backups (git keeps the history instead)
+*-backups/
+
+# KiCad local history (contains its own nested git repo)
+.history/
+
+# KiCad caches, lock files and autosaves
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+*.bak
+*.kicad_prl
+
+# Fusion 360 / OS clutter
+*.f3d.bak
+Thumbs.db
+desktop.ini
+.DS_Store
