@@ -1,6 +1,9 @@
-# 3D/CAD files: store as-is, no line-ending conversion or text diffs
-*.step binary
-*.STEP binary
-*.stp binary
-*.f3d binary
-*.f3z binary
+# Files that run on the Raspberry Pi must keep Linux (LF) line endings,
+# even when the repository is checked out on Windows.
+Config_overlays_scripts_services/** text eol=lf
+*.sh       text eol=lf
+*.service  text eol=lf
+*.dts      text eol=lf
+
+# Compiled device tree overlays are binary
+*.dtbo     binary
