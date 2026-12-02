@@ -55,10 +55,25 @@ sudo reboot
 
 `timekeeper.service` expects the game binary at `/home/user/time_keepers_trouble/TimeKeeper` and runs it as user `user`; adjust `User`, `WorkingDirectory` and `ExecStart` for a different setup.
 
-## Third-party components
-
-Some symbols, footprints and 3D models in `KiCad_files/Libraries/` were not made by the author. They are listed with their sources in [`KiCad_files/Libraries/README.md`](KiCad_files/Libraries/README.md) and remain subject to their original terms.
-
 ## License
 
-All rights reserved (no license granted) for the author's own work, unless stated otherwise.
+The author's own work in this repository is licensed as follows. The full license texts are in [`LICENSES/`](LICENSES/).
+
+| Part | License |
+|---|---|
+| [`KiCad_files/`](KiCad_files/) and [`3D_models/`](3D_models/) (hardware design) | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| [`Config_overlays_scripts_services/`](Config_overlays_scripts_services/) (software) | [MIT](LICENSES/MIT.txt) |
+| This README and other documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+These licenses cover only what the author made. The third-party files listed below are **not** covered by them and remain subject to their original owners' terms.
+
+## Third-party components
+
+| What | Where | Owner / source |
+|---|---|---|
+| Manufacturer symbols, footprints and 3D models (connectors, switches, ICs, Compute Module 5) | `KiCad_files/Libraries/`, listed one by one in [`KiCad_files/Libraries/README.md`](KiCad_files/Libraries/README.md) | Various manufacturers, via SnapEDA, SamacSys, Raspberry Pi Ltd and the KiCad library |
+| Omron B3F-1070 tactile switch 3D model, embedded in the assembly | `3D_models/Complete_Handheld.step`, `3D_models/Complete_Handheld.f3z` | Omron |
+| PCB assembly model (component 3D models from the KiCad library and from manufacturers, exported with the board), embedded in the Fusion archive | `3D_models/Complete_Handheld.f3z` | KiCad library (CC BY-SA 4.0 with an exception) and the manufacturers listed in `KiCad_files/Libraries/README.md` |
+| Waveshare `waveshare_35DSI` display overlay | Not included: get it from the [Waveshare wiki](https://www.waveshare.com/wiki/3.5inch_DSI_LCD_(E)) | Waveshare |
+
+The PCB also uses 3D models that are not in this repository: the standard KiCad library models (`${KICAD10_3DMODEL_DIR}`, installed with KiCad) and the CM5 board-to-board connector model `CM5IO.3dshapes/10164227-1001a1rlf.stp` (Amphenol), which has to be downloaded from the manufacturer for the 3D view to show it.

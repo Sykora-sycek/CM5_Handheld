@@ -6,6 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "CM5 IO")
+		(rev "1.0")
+		(comment 1 "License: CERN-OHL-P-2.0")
 	)
 	(lib_symbols
 		(symbol "Device:LED"

@@ -4,6 +4,8 @@ Symbols, footprints and 3D models used by the CM5 Handheld KiCad project.
 
 ## Author's own
 
+Licensed under [CERN-OHL-P-2.0](../../LICENSES/CERN-OHL-P-2.0.txt), like the rest of the hardware design.
+
 | Folder / file | Contents |
 |---|---|
 | `Disp_waveshare.pretty/640x480.kicad_mod` | Footprint for the Waveshare 640x480 display |
@@ -11,7 +13,7 @@ Symbols, footprints and 3D models used by the CM5 Handheld KiCad project.
 
 ## Third-party
 
-These files were not made by the author of this project. They stay subject to the terms of their original providers and are included only so the project opens and builds as designed.
+These files were not made by the author of this project and are **not** covered by the project's licenses. They stay subject to the terms of their original providers and are included only so the project opens and builds as designed.
 
 | Folder | Part | Manufacturer | Source |
 |---|---|---|---|
