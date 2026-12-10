@@ -24,13 +24,13 @@ Open `KiCad_files/CM5_handheld.kicad_pro` in KiCad. All symbol and footprint lib
 > [!WARNING]
 > Revision 1.0 of the PCB has known design errors. A board made from the files in this repository as they are will **not work without rework**. Read this section before ordering one.
 
-- **Audio wiring:** the connection to the MAX98357A amplifier is wrong on the PCB and has to be fixed with bodge wires.
-- **Display connector:** the pin order of the display connector is reversed relative to the display.
-- **No battery thermistor:** no thermistor is fitted and the charger's `THM` pin is tied to ground, so the battery temperature is not monitored while charging.
-- **Boost converter always on:** the boost converter has no enable control and runs whenever a battery is connected. When the battery runs flat, the CM5 keeps restarting in a boot loop instead of staying off.
-- **BOM value of R13:** the BOM in `Gerbers_and_bom/` lists the current-sense resistor R13 as 20 mΩ. The schematic and the fuel gauge scripts use 10 mΩ.
+- **Audio wiring (design error):** the BCLK, LRCLK and DIN lines of the MAX98357A amplifier are routed to GPIO12, GPIO7 and GPIO16, which do not carry the I2S interface. They have to be rerouted with bodge wires to GPIO18 (BCLK), GPIO19 (LRCLK) and GPIO21 (DIN), and the Down, X and Y buttons moved to GPIO12, GPIO16 and GPIO7. The button overlay and `config.txt` in this repository assume this reworked wiring.
+- **Display connector (design error):** the pin order of the display connector on the board is the reverse of the display's. The display only works with its cable bent around the compute module.
+- **Battery thermistor:** the schematic leaves the values of the thermistor and its resistor open (the datasheet recommends 10 kΩ NTC with 10 kΩ). On the prototype, no thermistor was fitted and `THM` was bridged to ground, which disables battery temperature monitoring while charging. Fit a thermistor against the cell for anything other than supervised charging.
+- **Boost converter always on:** the EN pin of the boost converter is tied to its input, so the 5 V rail stays on whenever a battery is connected, even after the system shuts down. When the battery runs flat, its voltage recovers once the load drops, the converter switches back on and the CM5 falls into a loop of resets and boot attempts. Connect a charger or disconnect the battery if this happens.
+- **BOM value of R13:** the BOM in `Gerbers_and_bom/` lists the fuel gauge's current-sense resistor R13 as 20 mΩ, which clips readings above about 2.56 A. Fit 10 mΩ, as the schematic and the fuel gauge scripts assume.
 
-These issues and their fixes are described in detail in Section 15.2 of the thesis.
+These issues, their fixes and further proposed improvements (charge timer, USB input current limit, power track widths, differential pair length matching and more) are described in Section 15.2 of the thesis.
 
 ## Manufacturing
 
