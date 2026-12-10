@@ -7,7 +7,7 @@ A handheld device built around the Raspberry Pi Compute Module 5. Bachelor's the
 | Folder | Contents |
 |---|---|
 | [`KiCad_files/`](KiCad_files/) | KiCad project: schematics (`*.kicad_sch`), PCB (`CM5_handheld.kicad_pcb`), and project-local libraries |
-| [`3D_models/`](3D_models/) | Enclosure, buttons and spacer: Fusion 360 sources (`.f3d`, `.f3z`) and STEP exports |
+| [`3D_models/`](3D_models/) | Enclosure, buttons and spacer: Fusion 360 sources (`.f3d`, `.f3z`), STEP exports and STL files for 3D printing |
 | [`Config_overlays_scripts_services/`](Config_overlays_scripts_services/) | Raspberry Pi OS setup for the CM5: `config.txt`, custom device tree overlays, battery fuel gauge scripts and systemd services |
 
 ## Opening the project
@@ -72,7 +72,7 @@ These licenses cover only what the author made. The third-party files listed bel
 | What | Where | Owner / source |
 |---|---|---|
 | Manufacturer symbols, footprints and 3D models (connectors, switches, ICs, Compute Module 5) | `KiCad_files/Libraries/`, listed one by one in [`KiCad_files/Libraries/README.md`](KiCad_files/Libraries/README.md) | Various manufacturers, via SnapEDA, SamacSys, Raspberry Pi Ltd and the KiCad library |
-| Omron B3F-1070 tactile switch 3D model, embedded in the assembly | `3D_models/Complete_Handheld.step`, `3D_models/Complete_Handheld.f3z` | Omron |
+| Omron B3F-1070 tactile switch 3D model, embedded in the assembly | `3D_models/Complete_Handheld.f3z` | Omron |
 | PCB assembly model (component 3D models from the KiCad library and from manufacturers, exported with the board), embedded in the Fusion archive | `3D_models/Complete_Handheld.f3z` | KiCad library (CC BY-SA 4.0 with an exception) and the manufacturers listed in `KiCad_files/Libraries/README.md` |
 | Waveshare `waveshare_35DSI` display overlay | Not included: get it from the [Waveshare wiki](https://www.waveshare.com/wiki/3.5inch_DSI_LCD_(E)) | Waveshare |
 
