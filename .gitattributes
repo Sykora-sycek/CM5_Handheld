@@ -7,3 +7,6 @@ Config_overlays_scripts_services/** text eol=lf
 
 # Compiled device tree overlays are binary
 *.dtbo     binary
+
+# Manufacturing outputs are committed exactly as KiCad exported them
+Gerbers_and_bom/** -text

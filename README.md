@@ -9,10 +9,27 @@ A handheld device built around the Raspberry Pi Compute Module 5. Bachelor's the
 | [`KiCad_files/`](KiCad_files/) | KiCad project: schematics (`*.kicad_sch`), PCB (`CM5_handheld.kicad_pcb`), and project-local libraries |
 | [`3D_models/`](3D_models/) | Enclosure, buttons and spacer: Fusion 360 sources (`.f3d`, `.f3z`), STEP exports and STL files for 3D printing |
 | [`Config_overlays_scripts_services/`](Config_overlays_scripts_services/) | Raspberry Pi OS setup for the CM5: `config.txt`, custom device tree overlays, battery fuel gauge scripts and systemd services |
+| [`Gerbers_and_bom/`](Gerbers_and_bom/) | Manufacturing outputs of the PCB: Gerber files, drill files and bill of materials |
 
 ## Opening the project
 
 Open `KiCad_files/CM5_handheld.kicad_pro` in KiCad. All symbol and footprint libraries used by the design are included in `KiCad_files/Libraries/` and referenced through `${KIPRJMOD}`, so no extra setup is needed.
+
+## Manufacturing
+
+[`Gerbers_and_bom/`](Gerbers_and_bom/) contains the files for ordering the 4-layer PCB, exported from KiCad:
+
+| File | Contents |
+|---|---|
+| `CM5_handheld-F_Cu.gbr`, `-PWR.gbr`, `-GND.gbr`, `-B_Cu.gbr` | Copper layers L1 to L4, top to bottom (inner layers: power plane and GND plane) |
+| `CM5_handheld-F_Mask.gbr`, `-B_Mask.gbr` | Solder mask |
+| `CM5_handheld-F_Silkscreen.gbr`, `-B_Silkscreen.gbr` | Silkscreen |
+| `CM5_handheld-Edge_Cuts.gbr` | Board outline |
+| `CM5_handheld-PTH.drl`, `-NPTH.drl` | Plated and non-plated drill files |
+| `CM5_handheld-job.gbrjob` | Gerber job file describing the layer stack |
+| `CM5_handheld.csv` | Bill of materials (semicolon-separated) |
+
+To order the board, zip the Gerber and drill files and upload them to a PCB manufacturer.
 
 ## Software setup (Raspberry Pi OS)
 
@@ -61,7 +78,7 @@ The author's own work in this repository is licensed as follows. The full licens
 
 | Part | License |
 |---|---|
-| [`KiCad_files/`](KiCad_files/) and [`3D_models/`](3D_models/) (hardware design) | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| [`KiCad_files/`](KiCad_files/), [`3D_models/`](3D_models/) and [`Gerbers_and_bom/`](Gerbers_and_bom/) (hardware design) | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
 | [`Config_overlays_scripts_services/`](Config_overlays_scripts_services/) (software) | [MIT](LICENSES/MIT.txt) |
 | This README and other documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 
