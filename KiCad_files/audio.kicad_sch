@@ -1124,10 +1124,10 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "R13 and R14 depend on gain selection\n\nto GND through 100kR 15dB\nto GND through 0R    12dB\nno resistor/unconnected 9dB\nto VDD through 0R    6dB\nto VDD through 100kR 3dB"
+	(text_box "R14 and R15 depend on gain selection\n\nto GND through 100kR 15dB\nto GND through 0R    12dB\nno resistor/unconnected 9dB\nto VDD through 0R    6dB\nto VDD through 100kR 3dB"
 		(exclude_from_sim no)
 		(at 100.33 104.14 0)
-		(size 30.48 17.78)
+		(size 30.48 18.2607)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

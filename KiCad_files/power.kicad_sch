@@ -7277,28 +7277,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e79817ae-626a-4c89-b223-1b032ac5431b")
 		(property "Reference" "R13"
-			(at 252.73 57.1499 0)
+			(at 249.428 57.404 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "20mR"
-			(at 252.73 59.6899 0)
+		(property "Value" "10mR"
+			(at 248.158 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

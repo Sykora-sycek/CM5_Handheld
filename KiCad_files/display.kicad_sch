@@ -682,16 +682,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "15N 1mm to 22N 0.5mm "
-		(exclude_from_sim no)
-		(at 80.518 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "06521ccb-0a12-4e5e-9163-5d9239082551")
-	)
 	(junction
 		(at 72.39 91.44)
 		(diameter 0)
