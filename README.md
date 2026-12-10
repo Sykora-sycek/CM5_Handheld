@@ -19,7 +19,23 @@ The game that runs on the console, *TimeKeeper's Trouble*, has its own repositor
 
 Open `KiCad_files/CM5_handheld.kicad_pro` in KiCad. All symbol and footprint libraries used by the design are included in `KiCad_files/Libraries/` and referenced through `${KIPRJMOD}`, so no extra setup is needed.
 
+## Known issues of revision 1.0
+
+> [!WARNING]
+> Revision 1.0 of the PCB has known design errors. A board made from the files in this repository as they are will **not work without rework**. Read this section before ordering one.
+
+- **Audio wiring:** the connection to the MAX98357A amplifier is wrong on the PCB and has to be fixed with bodge wires.
+- **Display connector:** the pin order of the display connector is reversed relative to the display.
+- **No battery thermistor:** no thermistor is fitted and the charger's `THM` pin is tied to ground, so the battery temperature is not monitored while charging.
+- **Boost converter always on:** the boost converter has no enable control and runs whenever a battery is connected. When the battery runs flat, the CM5 keeps restarting in a boot loop instead of staying off.
+- **BOM value of R13:** the BOM in `Gerbers_and_bom/` lists the current-sense resistor R13 as 20 mΩ. The schematic and the fuel gauge scripts use 10 mΩ.
+
+These issues and their fixes are described in detail in Section 15.2 of the thesis.
+
 ## Manufacturing
+
+> [!WARNING]
+> These are the files of revision 1.0 and include the errors listed under [Known issues of revision 1.0](#known-issues-of-revision-10).
 
 [`Gerbers_and_bom/`](Gerbers_and_bom/) contains the files for ordering the 4-layer PCB, exported from KiCad:
 
