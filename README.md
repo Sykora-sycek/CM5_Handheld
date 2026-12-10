@@ -1,6 +1,10 @@
 # CM5 Handheld
 
-A handheld device built around the Raspberry Pi Compute Module 5. Bachelor's thesis project.
+A handheld game console built around the Raspberry Pi Compute Module 5.
+
+This project was made as part of the bachelor's thesis *Development of Embedded Linux Game Console* at the Prague University of Economics and Business, Faculty of Informatics and Statistics.
+
+The game that runs on the console, *TimeKeeper's Trouble*, has its own repository: [Sykora-sycek/time_keepers_trouble](https://github.com/Sykora-sycek/time_keepers_trouble).
 
 ## Contents
 
@@ -43,7 +47,7 @@ The files in [`Config_overlays_scripts_services/`](Config_overlays_scripts_servi
 | `max17260_init.sh` | One-time configuration of the MAX17260 fuel gauge (6000 mAh cell, 10 mΩ sense resistor) after a power-on reset; safe to run every boot | `/usr/local/bin/` |
 | `max17260_read.sh` | Reads battery state (charge, voltage, current, capacity, time to empty/full); `-p` prints only the percentage | `/usr/local/bin/` |
 | `max17260-init.service` | systemd unit that runs `max17260_init.sh` at boot | `/etc/systemd/system/` |
-| `timekeeper.service` | systemd unit that starts the game (*TimeKeeper's Trouble*) at boot | `/etc/systemd/system/` |
+| `timekeeper.service` | systemd unit that starts the game ([*TimeKeeper's Trouble*](https://github.com/Sykora-sycek/time_keepers_trouble)) at boot | `/etc/systemd/system/` |
 
 Both fuel gauge scripts use I2C bus 10 by default and need `i2c-tools`.
 
